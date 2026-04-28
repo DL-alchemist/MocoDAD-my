@@ -1,0 +1,104 @@
+### UAC-MoCoDAD evaluation configuration
+
+## General settings
+split: 'test'
+debug: false
+seed: 999
+validation: false
+use_hr: true
+
+## Computational resources
+accelerator: 'gpu'
+devices: [0,]
+
+## Paths
+dir_name: 'uac_train_experiment'
+data_dir: './data/UBnormal/'
+exp_dir: './checkpoints'
+test_path: './data/UBnormal/testing/test_frame_mask'
+load_ckpt: 'best_weights.ckpt' # change to the actual checkpoint file after training if needed
+create_experiment_dir: false
+
+## WANDB configuration
+use_wandb: false
+project_name: "project_name"
+wandb_entity: "entity_name"
+group_name: "group_name"
+use_ema: false
+
+##############################
+
+### Model's configuration
+
+## U-Net's configuration
+embedding_dim: 16
+dropout: 0.
+conditioning_strategy: 'inject'
+
+## Conditioning network's configuration
+conditioning_architecture: 'AE'
+conditioning_indices: [0,1,2]
+h_dim: 32
+latent_dim: 16
+channels: [32,16,32]
+
+## UAC-MoCoDAD conditioning
+adaptive_conditioning: true
+adaptive_conditioning_strategy: 'motion_acceleration'
+adaptive_conditioning_motion_weight: 1.0
+adaptive_conditioning_accel_weight: 1.0
+adaptive_conditioning_temperature: 1.0
+
+##############################
+
+### Training's configuration
+
+## Diffusion's configuration
+noise_steps: 10
+
+### Optimizer and scheduler's configuration
+n_epochs: 100
+opt_lr: 0.001
+
+## Losses' configuration
+loss_fn: 'smooth_l1'
+rec_weight: 0.01
+
+##############################
+
+### Inference's configuration
+n_generated_samples: 50
+model_return_value: 'loss'
+#aggregation_strategy: 'best_var'
+aggregation_strategy: 'gpt_quantile'
+uncertainty_weight: 0.1
+uncertainty_quantile: 0.75
+filter_kernel_size: 30
+frames_shift: 18
+save_tensors: true
+load_tensors: false
+
+##############################
+
+### Dataset's configuration
+
+## Important parameters
+dataset_choice: 'UBnormal'
+seg_len: 6
+vid_res: [1080,720]
+batch_size: 1024
+pad_size: -1
+
+## Other parameters
+headless: false
+hip_center: false
+kp18_format: false
+normalization_strategy: 'robust'
+num_coords: 2
+num_transform: 5
+num_workers: 8
+seg_stride: 1
+seg_th: 0
+start_offset: 0
+symm_range: true
+use_fitted_scaler: false
